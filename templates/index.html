@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recetas Refri-IA</title>
+    <meta name="description"
+        content="Genera recetas deliciosas con inteligencia artificial a partir de los ingredientes que tienes en casa." />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+
+    <header class="encabezado-sitio">
+        <div class="encabezado-sitio__interior">
+            <div>
+                <p class="encabezado-sitio__titulo">Recetas Refri-IA</p>
+                <p class="encabezado-sitio__subtitulo">Cocina inteligente</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor-principal" id="contenido-principal">
+
+        <section class="banner-principal" aria-labelledby="titulo-banner">
+            <h1 class="banner-principal__titulo" id="titulo-banner">
+                ¿Qué hay en tu <em>refri?</em>
+            </h1>
+            <p class="banner-principal__descripcion">
+                Ingresa los ingredientes que tienes a mano y recibirás una receta
+                completa, paso a paso, lista para cocinar.
+            </p>
+        </section>
+
+        <section class="seccion-entrada" aria-label="Ingreso de ingredientes">
+            <label class="etiqueta-campo" for="input-ingredientes">Tus ingredientes</label>
+
+            <textarea id="input-ingredientes" class="area-ingredientes"
+                placeholder="Ej: Pollo, arroz, cebolla, ajo, tomate, limón..." autocomplete="off"
+                spellcheck="false"></textarea>
+
+            <div class="pie-campo">
+                <span class="texto-ayuda">Separa los ingredientes con comas · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para
+                    generar</span>
+                <button id="btn-limpiar" class="btn-limpiar" type="button">Limpiar</button>
+            </div>
+
+            <button id="btn-cocinar" class="btn-cocinar" type="button">
+                <span id="texto-btn">¡Cocinar con IA!</span>
+            </button>
+        </section>
+
+        <div id="banner-error" class="banner-error" role="alert">
+            <svg class="banner-error__icono" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm-.75-5.75a.75.75 0 001.5 0v-4a.75.75 0 00-1.5 0v4zm.75 2.5a1 1 0 100-2 1 1 0 000 2z"
+                    clip-rule="evenodd" />
+            </svg>
+            <p class="banner-error__texto" id="texto-error"></p>
+        </div>
+
+        <div id="estado-carga" class="estado-carga">
+            <p>Consultando al chef... esto puede tomar unos segundos.</p>
+        </div>
+
+        <article id="tarjeta-receta" class="tarjeta-receta" aria-live="polite" aria-label="Receta generada">
+
+            <header class="tarjeta-receta__encabezado">
+                <p class="tarjeta-receta__etiqueta">Receta generada por IA</p>
+                <h2 class="tarjeta-receta__titulo" id="titulo-plato"></h2>
+                <div class="tarjeta-receta__meta">
+                    <span id="etiqueta-dificultad" class="etiqueta"></span>
+                    <span class="etiqueta etiqueta--tiempo">
+                        <span id="texto-tiempo"></span>
+                    </span>
+                </div>
+            </header>
+
+            <div class="tarjeta-receta__cuerpo">
+
+                <div class="tarjeta-receta__columna">
+                    <p class="titulo-columna">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M6 2v20M18 2v20M2 12h20" />
+                        </svg>
+                        Ingredientes
+                    </p>
+                    <ul id="lista-ingredientes" class="lista-ingredientes"></ul>
+                </div>
+
+                <div class="tarjeta-receta__columna">
+                    <p class="titulo-columna">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                            <rect x="9" y="3" width="6" height="4" rx="1" />
+                            <path d="M9 12h6M9 16h4" />
+                        </svg>
+                        Preparación
+                    </p>
+                    <ol id="lista-pasos" class="lista-pasos" aria-label="Pasos de preparación"></ol>
+                </div>
+
+            </div>
+
+            <footer class="tarjeta-receta__pie">
+                <span class="pie-receta__credito">✦ Generado con Google Gemini</span>
+                <button id="btn-nueva-receta" class="btn-nuevo" type="button">Generar otra</button>
+            </footer>
+
+        </article>
+
+    </main>
+
+    <footer class="pie-sitio" role="contentinfo">
+        <p>Recetas Refri-IA &mdash; hecho con
+            <a href="https://aistudio.google.com" target="_blank" rel="noopener">Google Gemini AI</a>
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+
+</html>
